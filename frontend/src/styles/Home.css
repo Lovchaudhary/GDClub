@@ -1,0 +1,555 @@
+/* ═══════════════════ HOME PAGE ═══════════════════ */
+
+/* ── Stacked parallax scroll ──────────────────────────────────
+   Each panel pins to the top of the viewport and the next one slides up OVER
+   it, so the page feels anchored while the sections travel across it.
+
+   Section sizes are NEVER changed — every panel keeps its natural height.
+
+   Two rules make it work:
+   1. Later sections must paint above earlier ones, otherwise a following
+      section would slide *under* the pinned one. Hence the z-index ladder.
+   2. The sticky offset differs per section. Panels that fit the screen pin at
+      top: 0; panels taller than the screen pin at a NEGATIVE top so they pin
+      when their bottom edge reaches the bottom of the viewport (otherwise
+      their lower half would be unreachable). That offset depends on content
+      and window size, so it is measured and set at runtime in Home.tsx.
+
+   Every section participates, the card-stack section included — its negative
+   offset means it only pins after its cards have finished stacking.
+   ───────────────────────────────────────────────────────── */
+/* Positioning/pinning now comes from the shared `.stacked` rules in index.css
+   plus useStackedSections(). Nothing page-specific is needed here. */
+
+/* ── Hero ── */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(185, 140, 58, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 100%, rgba(34, 52, 92, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--ivory) 0%, var(--parchment) 100%);
+}
+
+.hero-ornament { position: absolute; inset: 0; pointer-events: none; }
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: float 7s ease-in-out infinite;
+}
+.orb-1 { width: 340px; height: 340px; top: 8%; right: 6%; background: radial-gradient(circle, rgba(212, 171, 90, 0.35), transparent 70%); }
+.orb-2 { width: 260px; height: 260px; bottom: 12%; left: 4%; background: radial-gradient(circle, rgba(34, 52, 92, 0.20), transparent 70%); animation-delay: 2s; }
+.orb-3 { width: 180px; height: 180px; top: 40%; left: 38%; background: radial-gradient(circle, rgba(185, 140, 58, 0.22), transparent 70%); animation-delay: 4s; }
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(27, 26, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 26, 23, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* ── Floral scrollwork panels ── */
+.hero-ornament-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(120px, 13vw, 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 1.4s ease 0.5s forwards;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+.hero-ornament-panel svg { height: 96%; width: 100%; }
+
+.hero-ornament-left  { left: 0; }
+.hero-ornament-right { right: 0; transform: scaleX(-1); }
+
+.orn-stem {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.1;
+  opacity: 0.35;
+}
+.orn-leaves path {
+  fill: rgba(185, 140, 58, 0.10);
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.orn-tendrils path {
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.orn-flowers ellipse {
+  fill: rgba(185, 140, 58, 0.16);
+  stroke: var(--gold);
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+.orn-flowers .orn-core { fill: var(--gold); opacity: 0.55; }
+.orn-dots circle { fill: var(--gold); opacity: 0.4; }
+
+/* ── Arc reactor ── */
+.hero-reactor {
+  position: absolute;
+  top: 42%;
+  right: clamp(150px, 15vw, 300px);
+  transform: translateY(-50%);
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1.1s forwards;
+}
+
+.hero-content { position: relative; z-index: 2; padding: 140px 28px 90px; }
+
+.hero-badge { margin-bottom: 28px; }
+
+.hero-title {
+  margin-bottom: 26px;
+  min-height: 2.4em;
+  color: var(--ink);
+}
+.hero-title-accent {
+  color: transparent;
+  background: linear-gradient(120deg, var(--gold-deep), var(--gold-bright) 60%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-style: italic;
+}
+
+.typewriter-caret {
+  color: var(--gold);
+  animation: caret-blink 0.85s step-end infinite;
+  font-style: normal;
+  -webkit-text-fill-color: var(--gold);
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+.hero-tagline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  color: var(--ink-muted);
+  margin-bottom: 44px;
+}
+.tagline-static { font-family: var(--font-heading); font-style: italic; }
+
+.rotating-text-main {
+  display: inline-flex;
+  overflow: hidden;
+  color: var(--gold-deep);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-bottom: 2px solid var(--gold-line);
+  padding-bottom: 2px;
+}
+.rotating-text-split { display: inline-flex; overflow: hidden; }
+.rotating-text-char { display: inline-block; will-change: transform; }
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-btn-outline { border-color: var(--border-default); }
+
+/* Centred at the bottom of the hero */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.6s forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  animation: float 2.2s ease-in-out infinite;
+}
+
+/* ── Stats ── */
+.stats-section {
+  background: var(--midnight);
+  padding: 70px 0;
+  position: relative;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, 92%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 34px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(246, 241, 231, 0.08);
+  background: rgba(246, 241, 231, 0.03);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+.stat-card:hover { transform: translateY(-4px); border-color: var(--gold-line); }
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text-inverse);
+  display: block;
+  line-height: 1.1;
+}
+.stat-number em { font-style: normal; color: var(--gold-bright); }
+
+.stat-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: rgba(246, 241, 231, 0.55);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* ── Goals (ScrollStack) ── */
+.goals-section {
+  background: var(--parchment);
+  /* Normal flow — the stack manages its own vertical rhythm */
+  display: block;
+  padding-top: var(--space-section);
+  /* useStackedSections makes every <section> sticky and gives the NEXT section a
+     higher z-index, so the navy activities section deliberately slides UP over
+     this one. The last card of the stack must therefore reach its pinned spot
+     and be readable BEFORE the navy section climbs over it. That reading window
+     is exactly the trailing room after the last card (this padding + the stack's
+     own spacer). With only ~14vh here the navy section reached the card while it
+     was still settling — it looked like the card was being sucked into the next
+     section. A near-full viewport of trailing room gives the card its moment
+     first. Keep this >= ~55vh. */
+  padding-bottom: clamp(360px, 58vh, 660px);
+}
+.goals-heading { margin-bottom: 4vh; }
+
+.goal-stack-card {
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+}
+.goal-card-0 { background: linear-gradient(135deg, var(--ivory) 0%, var(--cream) 100%); }
+.goal-card-1 { background: linear-gradient(135deg, var(--cream) 0%, var(--linen) 100%); }
+
+.goal-card-inner {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0 28px;
+  align-items: center;
+  width: 100%;
+}
+
+.goal-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold);
+  opacity: 0.55;
+  line-height: 1;
+  text-align: center;
+}
+
+.goal-text h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); margin-bottom: 10px; }
+.goal-text p { font-size: 0.98rem; line-height: 1.7; }
+
+.decrypted-revealed { color: var(--ink-soft); }
+.decrypted-encrypted { color: var(--gold); opacity: 0.45; }
+
+/* ── Activities (BorderGlow carousel) ── */
+.activities-section {
+  background: var(--midnight);
+  position: relative;
+  overflow: hidden;
+}
+.activities-section .section-title { color: var(--text-inverse); }
+.activities-section .section-label { color: var(--gold-bright); }
+
+.activities-carousel {
+  margin-top: 48px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  padding: 24px 0 40px;
+}
+
+.activities-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: carousel-scroll 45s linear infinite;
+}
+.activities-carousel:hover .activities-track { animation-play-state: paused; }
+
+@keyframes carousel-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.activity-glow-wrapper { flex-shrink: 0; width: 340px; border-radius: 22px; }
+
+.activity-card { padding: 34px 28px; min-height: 210px; }
+.activity-icon { font-size: 2rem; display: block; margin-bottom: 16px; }
+.activity-card h4 {
+  font-family: var(--font-heading);
+  color: var(--text-inverse);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.activity-card p { color: rgba(246, 241, 231, 0.6); font-size: 0.88rem; line-height: 1.6; }
+
+/* ── Members (DomeGallery + testimonials) ── */
+.members-section {
+  background: var(--parchment);
+  overflow: hidden;
+  padding-bottom: 60px;
+}
+
+.dome-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 62vh, 640px);
+  margin-top: 40px;
+  /* Same parchment as the section so the gallery's edge fades blend out
+     rather than framing it in a visible panel. */
+  background: var(--parchment);
+  overflow: hidden;
+}
+
+.testimonials-block { margin-top: 56px; }
+.testimonials-heading {
+  font-family: var(--font-heading);
+  text-align: center;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin-bottom: 34px;
+}
+
+.testimonial-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.testimonial-track {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.testimonial-scroll {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: carousel-scroll 24s linear infinite;
+}
+.track-1 .testimonial-scroll { animation-direction: reverse; animation-duration: 28s; }
+.track-2 .testimonial-scroll { animation-duration: 32s; }
+.testimonial-track:hover .testimonial-scroll { animation-play-state: paused; }
+
+.testimonial-card {
+  flex-shrink: 0;
+  width: 350px;
+  padding: 26px;
+  background: var(--ivory);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+.testimonial-card p {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-bottom: 18px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold-muted);
+  color: var(--gold-deep);
+  border: 1px solid var(--gold-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.testimonial-author strong { display: block; font-size: 0.85rem; color: var(--ink); }
+.testimonial-author span { font-size: 0.74rem; color: var(--ink-muted); }
+
+/* ── Events preview (CircularGallery) ── */
+.events-preview {
+  background: var(--midnight);
+  overflow: hidden;
+}
+.events-preview .section-title { color: var(--text-inverse); }
+.events-preview .section-label { color: var(--gold-bright); }
+
+.circular-gallery-wrapper {
+  position: relative;
+  height: clamp(300px, 44vh, 480px);
+  margin-top: 26px;
+}
+
+.events-preview-cta { text-align: center; margin-top: 30px; }
+.events-preview-cta .btn-outline {
+  color: var(--text-inverse);
+  border-color: rgba(246, 241, 231, 0.25);
+}
+.events-preview-cta .btn-outline:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+/* ── Core team (PixelTransition) ── */
+.team-section { background: var(--parchment); }
+
+.team-group { margin-top: 30px; }
+.team-group-title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold-deep);
+  margin-bottom: 18px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.team-pixel-card {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  background: var(--ivory);
+}
+
+.team-card-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  text-align: center;
+  background: var(--ivory);
+}
+.team-card-face.gold {
+  background: linear-gradient(150deg, var(--gold) 0%, var(--gold-bright) 100%);
+}
+.team-card-face.gold h4, .team-card-face.gold p { color: var(--midnight); }
+
+.team-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+  border: 2px solid var(--gold-line);
+}
+.team-avatar.gold { background: var(--midnight); color: var(--gold-bright); border-color: rgba(16, 28, 51, 0.25); }
+
+.team-card-face h4 { font-size: 1.12rem; margin-bottom: 6px; }
+.team-card-face p { font-size: 0.86rem; color: var(--ink-muted); }
+
+/* ── Responsive ── */
+/* Reactor tucks behind the text before it can ever overlap it */
+@media (max-width: 1280px) {
+  .hero-reactor { right: clamp(60px, 7vw, 160px); opacity: 0; animation: fadeIn 1.2s ease 1.1s forwards; }
+  .hero-reactor .arc-reactor { width: 200px !important; height: 200px !important; }
+}
+
+@media (max-width: 1100px) {
+  .hero-ornament-panel { width: 96px; opacity: 0; animation: fadeIn 1.4s ease 0.5s forwards; }
+  .hero-ornament-panel svg { opacity: 0.75; }
+}
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* No room for side art on tablets and below */
+  .hero-ornament-panel { display: none; }
+  .hero-reactor {
+    top: auto;
+    bottom: 116px;
+    right: 24px;
+    transform: none;
+  }
+  .hero-reactor .arc-reactor { width: 130px !important; height: 130px !important; opacity: 0.55; }
+}
+
+@media (max-width: 768px) {
+  .hero-content { padding: 120px 18px 150px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; }
+  .hero-scroll-indicator { bottom: 22px; font-size: 0.62rem; }
+  .hero-reactor { bottom: 96px; right: 14px; }
+  .hero-reactor .arc-reactor { width: 104px !important; height: 104px !important; }
+
+  .goal-card-inner { grid-template-columns: 1fr; gap: 14px; }
+  .goal-number { text-align: left; font-size: 2.4rem; }
+
+  .activity-glow-wrapper { width: 290px; }
+  .testimonial-card { width: 300px; }
+
+  .dome-wrapper { height: 380px; border-radius: var(--radius-lg); }
+  .circular-gallery-wrapper { height: 340px; }
+
+  .team-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+}

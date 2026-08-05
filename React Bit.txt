@@ -1,0 +1,232 @@
+React Bit:
+Installation
+Using components is very straightforward, anyone can do it.
+Pick The Method
+You can keep it simple and copy code directly from the documentation, or you can use CLI commands to install components into your project.
+Click the cards below to change your preferred method.
+Manual
+CLI
+Steps
+Follow these steps to manually install components:
+1. Pick a component
+Preview components and find something you like, then head to the Code tab.
+2. Install dependencies
+Components may use external libraries, don't forget to install them by selecting Manual, copying the command, and running it in your terminal.
+npm install gsap
+3. Copy the code
+The Code tab also contains all the code you need to copy - you can use the controls below to switch between technologies on the Code tab.
+ 
+4. Use the component
+A basic usage example is provided for every component, and if you want to go into details, you can check all the available props on the Preview tab.
+import SplitText from "./SplitText";
+
+<SplitText
+  text="Hello, you!"
+  delay={100}
+  duration={0.6}
+/>
+That's all!
+From here on, it's all about how you integrate the component into your project. The code is yours to play around with - modify styling, functionalities, anything goes!
+Componenets Code:
+
+1.	Scroll Stack
+Props
+Property	Type	Default	Description
+children	ReactNode	required	The content to be displayed in the scroll stack. Should contain ScrollStackItem components.
+className	string	""	Additional CSS classes to apply to the scroll stack container.
+itemDistance	number	100	Distance between stacked items in pixels.
+itemScale	number	0.03	Scale increment for each stacked item.
+itemStackDistance	number	30	Distance between items when they start stacking.
+stackPosition	string	"20%"	Position where the stacking effect begins as a percentage of viewport height.
+scaleEndPosition	string	"10%"	Position where the scaling effect ends as a percentage of viewport height.
+baseScale	number	0.85	Base scale value for the first item in the stack.
+scaleDuration	number	0.5	Duration of the scaling animation in seconds.
+rotationAmount	number	0	Rotation amount for each item in degrees.
+blurAmount	number	0	Blur amount for items that are further back in the stack.
+useWindowScroll	boolean	false	Whether to use window scroll for the stack.
+onStackComplete	function	undefined	Callback function called when the stack animation is complete.
+2.	Dependencies
+3.	lenis
+
+npx jsrepo@latest add https://reactbits.dev/r/ScrollStack-JS-CSS
+
+2. Circular Gallery
+Props
+Property	Type	Default	Description
+items	Array<{ image: string; text: string }>	undefined	List of items to display in the gallery. Each item should have an image URL and a text label.
+bend	number	3	Determines the curvature of the gallery layout. A negative value bends in one direction, a positive value in the opposite.
+textColor	string	"#ffffff"	Specifies the color of the text labels.
+borderRadius	number	0.05	Sets the border radius for the media items to achieve rounded corners.
+scrollSpeed	number	2	Controls how much the gallery moves per scroll event. Lower values result in slower scrolling, higher values in faster scrolling.
+scrollEase	number	0.05	Controls the smoothness of scroll transitions. Lower values create smoother, more fluid motion, while higher values make it more responsive.
+Dependencies
+ogl
+
+npx shadcn@latest add @react-bits/CircularGallery-JS-CSS
+
+3. Border Glow
+Props
+Property	Type	Default	Description
+children	ReactNode	-	Content rendered inside the card.
+className	string	""	Additional CSS classes for the outer wrapper.
+edgeSensitivity	number	30	How close the pointer must be to the edge for the glow to appear (0-100).
+glowColor	string	"40 80 80"	HSL values for the glow color, as "H S L" (e.g. "40 80 80").
+backgroundColor	string	"#060010"	Background color of the card.
+borderRadius	number	28	Corner radius of the card in pixels.
+glowRadius	number	40	How far the outer glow extends beyond the card in pixels.
+glowIntensity	number	1.0	Multiplier for glow opacity (0.1-3.0).
+coneSpread	number	25	Width of the directional cone mask as a percentage (5-45).
+animated	boolean	false	Play an intro sweep animation on mount.
+colors	string[]	[...]	Array of 3 hex colors for the mesh gradient border, distributed across positions.
+
+
+npx shadcn@latest add @react-bits/BorderGlow-JS-CSS
+
+4. Pill Nav
+Props
+Property	Type	Default	Description
+logo	string	-	URL for the logo image
+logoAlt	string	Logo	Alt text for the logo image
+items	PillNavItem[]	-	Array of navigation items with label, href, and optional ariaLabel
+activeHref	string	undefined	The href of the currently active navigation item
+className	string	''	Additional CSS classes for the navigation container
+ease	string	power3.easeOut	GSAP easing function for animations
+baseColor	string	#fff	Base background color for the navigation
+pillColor	string	#060010	Background color for navigation pills
+hoveredPillTextColor	string	#060010	Text color when hovering over pills
+pillTextColor	string	baseColor	Text color for navigation pills
+onMobileMenuClick	() => void	undefined	Callback function triggered when mobile menu button is clicked
+initialLoadAnimation	boolean	false	Enable initial load animation for logo scale and nav items reveal
+Dependencies
+gsap
+
+npx shadcn@latest add @react-bits/PillNav-JS-CSS
+
+5. Falling Text
+Props
+Property	Type	Default	Description
+text	string	—	The text content to display and eventually animate.
+highlightWords	string[]	[]	List of words or substrings to apply a highlight style.
+highlightClass	string	"highlighted"	CSS class name for highlighted words.
+trigger	'click' | 'hover' | 'auto' | 'scroll'	"click"	Defines how the falling effect is activated.
+backgroundColor	string	"transparent"	Canvas background color for the physics world.
+wireframes	boolean	false	Whether to render the physics bodies in wireframe mode.
+gravity	number	1	Vertical gravity factor for the physics engine.
+mouseConstraintStiffness	number	0.2	Stiffness for the mouse drag constraint.
+fontSize	string	"1rem"	Font size applied to the text before it falls.
+wordSpacing	string	"2px"	Horizontal spacing between each word.
+Dependencies
+matter-js
+
+npx shadcn@latest add @react-bits/FallingText-JS-CSS
+
+6. Scroll Reveal
+Props
+Property	Type	Default	Description
+children	ReactNode	—	The text or elements to be animated. If a string is provided, it will be split into words.
+scrollContainerRef	React.RefObject	window	Optional ref for the scroll container. If provided, GSAP will use this container for scroll triggers; otherwise, it defaults to the window.
+enableBlur	boolean	true	Enables the blur animation effect on the words.
+baseOpacity	number	0.1	The initial opacity value for the words before the animation.
+baseRotation	number	3	The starting rotation (in degrees) for the container before it animates to 0.
+blurStrength	number	4	The strength of the blur effect (in pixels) applied at the start of the animation.
+containerClassName	string	""	Additional CSS class(es) to apply to the container element.
+textClassName	string	""	Additional CSS class(es) to apply to the text element.
+rotationEnd	string	"bottom bottom"	The scroll trigger end point for the container rotation animation.
+wordAnimationEnd	string	"bottom bottom"	The scroll trigger end point for the word opacity and blur animations. The animation will complete when the bottom of the text reaches the bottom of the container.
+Dependencies
+gsap
+
+npx shadcn@latest add @react-bits/ScrollReveal-JS-CSS
+
+7. Decrypted Text
+Props
+Property	Type	Default	Description
+text	string	""	The text content to decrypt.
+speed	number	50	Time in ms between each iteration.
+maxIterations	number	10	Max # of random iterations (non-sequential mode).
+sequential	boolean	false	Whether to reveal one character at a time in sequence.
+revealDirection	"start" | "end" | "center"	"start"	From which position characters begin to reveal in sequential mode.
+useOriginalCharsOnly	boolean	false	Restrict scrambling to only the characters already in the text.
+className	string	""	CSS class for revealed characters.
+parentClassName	string	""	CSS class for the main characters container.
+encryptedClassName	string	""	CSS class for encrypted characters.
+animateOn	"view" | "hover" | "inViewHover" | "click"	"hover"	Trigger scrambling on hover or scroll-into-view.
+clickMode	"once" | "toggle"	"once"	Controls click behavior; only applies when animateOn is "click".
+Dependencies
+motion
+
+npx shadcn@latest add @react-bits/DecryptedText-JS-CSS
+
+8. Rotating Text
+Props
+Property	Type	Default	Description
+texts	string[]	[]	An array of text strings to be rotated.
+rotationInterval	number	2000	The interval (in milliseconds) between text rotations.
+initial	object	{ y: "100%", opacity: 0 }	Initial animation state for each element.
+animate	object	{ y: 0, opacity: 1 }	Animation state when elements enter.
+exit	object	{ y: "-120%", opacity: 0 }	Exit animation state for elements.
+animatePresenceMode	string	"wait"	Mode for AnimatePresence; for example, 'wait' to finish exit animations before entering.
+animatePresenceInitial	boolean	false	Determines whether the AnimatePresence component should run its initial animation.
+staggerDuration	number	0	Delay between each character's animation.
+staggerFrom	string	"first"	Specifies the order from which the stagger starts.
+transition	object	—	Transition settings for the animations.
+loop	boolean	true	Determines if the rotation should loop back to the first text after the last one.
+auto	boolean	true	If true, the text rotation starts automatically.
+splitBy	string	"characters"	Determines how the text is split into animatable elements (e.g., by characters, words, or lines).
+onNext	function	undefined	Callback function invoked when the text rotates to the next item.
+mainClassName	string	''	Additional class names for the main container element.
+splitLevelClassName	string	''	Additional class names for the container wrapping each split group (e.g., a word).
+elementLevelClassName	string	''	Additional class names for each individual animated element.
+Dependencies
+Motion
+npx shadcn@latest add @react-bits/RotatingText-JS-CSS
+
+9. Pixel Transition
+Props
+Property	Type	Default	Description
+firstContent	ReactNode | string	—	Content to show by default (e.g., an <img> or text).
+secondContent	ReactNode | string	—	Content revealed upon hover or click.
+gridSize	number	7	Number of rows/columns in the pixel grid.
+pixelColor	string	currentColor	Background color used for each pixel block.
+animationStepDuration	number	0.3	Length of the pixel reveal/hide in seconds.
+aspectRatio	string	"100%"	Sets the 'padding-top' (or aspect-ratio) for the container.
+once	boolean	false	If true, the transition will not revert on mouse leave or subsequent clicks.
+className	string	—	Optional additional class names for styling.
+style	object	{}	Optional inline styles for the container.
+Dependencies
+gsap
+
+npx shadcn@latest add @react-bits/PixelTransition-JS-CSS
+
+10. Crosshair
+Props
+Property	Type	Default	Description
+color	string	'white'	Color of the crosshair lines.
+containerRef	RefObject<HTMLElement>	null	Optional container ref to limit crosshair to specific element. If null, crosshair will be active on entire viewport.
+Dependencies
+gsap
+npx shadcn@latest add @react-bits/Crosshair-JS-CSS
+
+11. Dome Gallery
+Props
+Property	Type	Default	Description
+images	(string | { src: string; alt?: string })[]	DEFAULT_IMAGES	Array of image URLs (strings) or image objects with src and optional alt text
+fit	number	0.5	Size factor for the dome radius based on container dimensions
+fitBasis	'auto' | 'min' | 'max' | 'width' | 'height'	'auto'	Basis for calculating the dome size
+minRadius	number	600	Minimum radius for the dome in pixels
+maxRadius	number	Infinity	Maximum radius for the dome in pixels
+padFactor	number	0.25	Padding factor for the viewer area
+overlayBlurColor	string	'#060010'	Color for the outer portion of the radial overlay blur
+maxVerticalRotationDeg	number	5	Maximum vertical rotation angle in degrees
+dragSensitivity	number	20	Sensitivity of drag interactions
+enlargeTransitionMs	number	300	Duration of image enlargement transition in milliseconds
+segments	number	35	Number of segments for both X and Y to keep the dome proportional
+dragDampening	number	2	Damping factor for drag inertia (0-1, higher = more damping)
+openedImageWidth	string	'400px'	Width of the enlarged image
+openedImageHeight	string	'400px'	Height of the enlarged image
+imageBorderRadius	string	'30px'	Border radius for closed tile images
+openedImageBorderRadius	string	'30px'	Border radius for opened/enlarged images
+grayscale	boolean	true	Whether to render all images in grayscale
+Dependencies
+@use-gesture/react
+npx shadcn@latest add @react-bits/DomeGallery-JS-CSS

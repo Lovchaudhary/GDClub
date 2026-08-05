@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================
+   GSAC · "The Digital Atelier" Design System
+   Royal, editorial, creamy — parchment / midnight navy / gold
+   (Fonts are loaded in index.html for performance.)
+   ========================================================== */
+
+:root {
+  /* ── Core palette ── */
+  --midnight: #101c33;
+  --midnight-light: #1a2947;
+  --navy: #22345c;
+  --navy-soft: #2e4370;
+
+  --gold: #b98c3a;
+  --gold-bright: #d4ab5a;
+  --gold-deep: #96702a;
+  --gold-muted: rgba(185, 140, 58, 0.14);
+  --gold-line: rgba(185, 140, 58, 0.35);
+
+  /* ── Creamy surfaces ── */
+  --parchment: #f6f1e7;
+  --cream: #faf6ee;
+  --ivory: #fdfbf6;
+  --linen: #efe8da;
+  --sand: #e5dcc9;
+
+  /* ── Text ── */
+  --ink: #1b1a17;
+  --ink-soft: #55503f;
+  --ink-muted: #8d8672;
+  --text-inverse: #f6f1e7;
+
+  /* ── Semantic ── */
+  --success: #4d8a63;
+  --warning: #c98f3d;
+  --danger: #b5493f;
+  --info: #4a6fa5;
+
+  /* ── Applied surfaces ── */
+  --bg-primary: var(--parchment);
+  --bg-secondary: var(--cream);
+  --bg-card: var(--ivory);
+  --bg-dark: var(--midnight);
+  --border-subtle: rgba(27, 26, 23, 0.07);
+  --border-default: rgba(27, 26, 23, 0.13);
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.05);
+  --shadow-sm: 0 2px 10px rgba(27, 26, 23, 0.06);
+  --shadow-md: 0 6px 24px rgba(27, 26, 23, 0.09);
+  --shadow-lg: 0 14px 40px rgba(27, 26, 23, 0.12);
+  --shadow-xl: 0 24px 64px rgba(27, 26, 23, 0.16);
+  --shadow-gold: 0 6px 28px rgba(185, 140, 58, 0.30);
+
+  /* ── Type ── */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* ── Rhythm ── */
+  --space-section: clamp(72px, 10vw, 140px);
+  --space-block: 64px;
+  --space-group: 32px;
+  --space-element: 16px;
+
+  /* ── Radii ── */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* ── Legacy aliases (keep older page styles on the new palette) ── */
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --text-muted: var(--ink-muted);
+  --gold-light: var(--gold-bright);
+  --cream-dark: var(--linen);
+  --warm-gray: var(--ink-muted);
+  --warm-gray-light: var(--sand);
+  --bg-elevated: var(--ivory);
+
+  /* ── Motion ── */
+  --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 550ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* NOTE: no `scroll-behavior: smooth` here — it fights JS scroll animation */
+  scroll-padding-top: 92px; /* clears the fixed navbar for anchor jumps */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--ink);
+  line-height: 1.65;
+  /* `clip`, not `hidden`: overflow:hidden turns body into a scroll container,
+     which silently breaks position:sticky for every descendant. `clip` cuts
+     horizontal overflow without creating a scroll container. */
+  overflow-x: clip;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+::selection { background: var(--gold-muted); color: var(--gold-deep); }
+
+/* ============ Typography ============ */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3rem); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+h4 { font-size: clamp(1rem, 1.5vw, 1.25rem); }
+
+p { color: var(--ink-soft); line-height: 1.75; }
+
+a { color: var(--gold-deep); text-decoration: none; transition: color var(--transition-fast); }
+a:hover { color: var(--gold); }
+
+/* ============ Layout utilities ============ */
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+.section { padding: var(--space-section) 0; }
+
+/* ── Stacked parallax scroll (site-wide) ──────────────────────
+   Add `stacked` to a page root and call useStackedSections() on it. Its direct
+   <section> children then pin in turn while the next slides over them.
+   `top` and `z-index` are set inline from measurements — deliberately not
+   declared here so they cannot beat the measured values.
+
+   A stacked section needs an opaque background, otherwise the pinned section
+   beneath shows through it.
+   ───────────────────────────────────────────────────────── */
+.stacked > section { position: relative; }
+.stacked > section.is-pinned { position: sticky; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 16px;
+}
+.section-label::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.section-title { margin-bottom: 18px; }
+.section-subtitle { font-size: 1.1rem; color: var(--ink-muted); max-width: 620px; }
+
+/* ============ Cards ============ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-group);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+.card-glass {
+  background: rgba(253, 251, 246, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(253, 251, 246, 0.5);
+}
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary { background: var(--midnight); color: var(--text-inverse); }
+.btn-primary:hover { background: var(--navy); transform: translateY(-2px); box-shadow: var(--shadow-md); color: var(--text-inverse); }
+
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--midnight); font-weight: 600; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); color: var(--midnight); }
+
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border-default); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+.btn-ghost { background: transparent; color: var(--ink-soft); padding: 9px 18px; }
+.btn-ghost:hover { color: var(--gold-deep); background: var(--gold-muted); }
+
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { opacity: 0.9; color: #fff; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { opacity: 0.9; color: #fff; }
+
+.btn-sm { padding: 8px 20px; font-size: 0.8rem; }
+.btn-lg { padding: 16px 38px; font-size: 1rem; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* ============ Forms ============ */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--ivory);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-muted);
+}
+.form-textarea { min-height: 120px; resize: vertical; }
+
+/* ============ Badges ============ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-gold { background: var(--gold-muted); color: var(--gold-deep); border: 1px solid var(--gold-line); }
+.badge-admin { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--midnight); }
+.badge-success { background: rgba(77, 138, 99, 0.14); color: var(--success); }
+.badge-danger { background: rgba(181, 73, 63, 0.14); color: var(--danger); }
+.badge-info { background: rgba(74, 111, 165, 0.14); color: var(--info); }
+.badge-warning { background: rgba(201, 143, 61, 0.16); color: var(--warning); }
+
+/* ============ Status ============ */
+.status-planning { color: var(--info); }
+.status-in-progress { color: var(--warning); }
+.status-review { color: #8b6aa5; }
+.status-completed { color: var(--success); }
+.status-on-hold { color: var(--ink-muted); }
+
+/* ============ Loading / empty ============ */
+.page-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 50vh;
+  color: var(--ink-muted);
+}
+.loader-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--sand);
+  border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--linen) 25%, var(--sand) 50%, var(--linen) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============ Animations ============ */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 140, 58, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(185, 140, 58, 0); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.8s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ Scrollbar ============ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--parchment); }
+::-webkit-scrollbar-thumb {
+  background: var(--sand);
+  border-radius: 6px;
+  border: 2px solid var(--parchment);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ============ Responsive ============ */
+@media (max-width: 768px) {
+  :root {
+    --space-block: 40px;
+    --space-group: 24px;
+  }
+  .container { padding: 0 18px; }
+}

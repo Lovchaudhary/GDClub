@@ -1,0 +1,115 @@
+/* Member Detail Page */
+.member-detail-page {
+  padding-bottom: var(--space-section);
+}
+
+.member-profile {
+  margin-top: 24px;
+}
+
+.profile-header {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--midnight), var(--navy));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-large span {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: white;
+}
+
+.profile-info h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-batch, .profile-college-id {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.profile-content {
+  max-width: 700px;
+}
+
+.profile-section {
+  margin-bottom: 32px;
+}
+
+.profile-section h3 {
+  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.profile-section p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.profile-skills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-socials {
+  display: flex;
+  gap: 8px;
+}
+
+.testimonial-section blockquote {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin: 0;
+}
+
+.profile-edit-form {
+  max-width: 600px;
+  padding: 32px;
+}
+
+.profile-edit-form h3 {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}

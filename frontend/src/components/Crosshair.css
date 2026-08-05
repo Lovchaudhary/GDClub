@@ -1,0 +1,64 @@
+/* ═══════ Crosshair + target lock ═══════ */
+
+.crosshair-root {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+/* Hairlines are drawn as two halves each, so a gap can open around a locked
+   target. Width/height are driven from JS; both start collapsed. */
+.crosshair-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+}
+.crosshair-line-h {
+  height: 1px;
+  width: 0;
+}
+.crosshair-line-v {
+  width: 1px;
+  height: 0;
+}
+
+/* ── Lock brackets ── */
+.crosshair-bracket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.ch-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 1px;
+}
+
+.ch-tl { top: 0;    left: 0;    border-right: none; border-bottom: none; }
+.ch-tr { top: 0;    right: 0;   border-left: none;  border-bottom: none; }
+.ch-bl { bottom: 0; left: 0;    border-right: none; border-top: none; }
+.ch-br { bottom: 0; right: 0;   border-left: none;  border-top: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crosshair-root { display: none; }
+}
+
+/* Pointer-less devices get no crosshair at all */
+@media (hover: none), (pointer: coarse) {
+  .crosshair-root { display: none; }
+}

@@ -1,0 +1,70 @@
+/* ═══════ Footer ═══════ */
+.footer {
+  background: var(--midnight);
+  color: rgba(246, 241, 231, 0.65);
+  padding: 72px 0 30px;
+  /* Must sit above the pinned home sections so it slides over them */
+  position: relative;
+  z-index: 20;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, 92%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 44px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .footer-logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-inverse);
+  margin-bottom: 14px;
+}
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(246, 241, 231, 0.55);
+  max-width: 320px;
+}
+
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+.footer-col a, .footer-col p {
+  font-size: 0.88rem;
+  color: rgba(246, 241, 231, 0.6);
+}
+.footer-col a:hover { color: var(--gold-bright); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(246, 241, 231, 0.08);
+  padding-top: 24px;
+  text-align: center;
+}
+.footer-bottom p { font-size: 0.8rem; color: rgba(246, 241, 231, 0.4); }
+
+@media (max-width: 860px) {
+  .footer { padding: 52px 0 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}

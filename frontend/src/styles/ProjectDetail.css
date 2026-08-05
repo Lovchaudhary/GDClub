@@ -1,0 +1,236 @@
+/* Project Detail Page */
+.project-detail-page {
+  padding-bottom: var(--space-section);
+}
+
+.project-hero {
+  padding: 40px 0 32px;
+}
+
+.project-hero h1 {
+  margin: 12px 0 16px;
+}
+
+.project-desc {
+  font-size: 1rem;
+  max-width: 700px;
+}
+
+.project-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+
+.project-section {
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.project-section h3 {
+  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.progress-large {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-bar-lg {
+  flex: 1;
+  height: 10px;
+  background: var(--cream-dark);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill-lg {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 5px;
+}
+
+.progress-notes {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.tech-stack-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tech-tag-lg {
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  background: var(--gold-muted);
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tm-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--midnight);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.project-sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-info {
+  padding: 24px;
+}
+
+.sidebar-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+}
+
+.sidebar-row:last-child {
+  border: none;
+}
+
+.sidebar-row span {
+  color: var(--text-muted);
+}
+
+.sidebar-row strong {
+  text-transform: capitalize;
+}
+
+/* Application Form */
+.apply-form {
+  margin-top: 16px;
+}
+
+.app-status {
+  margin-bottom: 12px;
+}
+
+.rejection-info {
+  margin-bottom: 16px;
+}
+
+.rejection-reason {
+  margin-top: 12px;
+  padding: 16px;
+  background: rgba(196, 75, 75, 0.06);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--danger);
+}
+
+.rejection-reason strong {
+  font-size: 0.85rem;
+  color: var(--danger);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Applications Review */
+.applications-section {
+  margin-top: 40px;
+  padding: 32px;
+}
+
+.applications-section h3 {
+  margin-bottom: 20px;
+}
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.application-card {
+  padding: 20px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.application-card.accepted {
+  border-left: 3px solid var(--success);
+}
+
+.application-card.rejected {
+  border-left: 3px solid var(--danger);
+}
+
+.application-card.pending {
+  border-left: 3px solid var(--warning);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.app-details {
+  display: flex;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.app-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rejection-note {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-sidebar {
+    position: static;
+  }
+}

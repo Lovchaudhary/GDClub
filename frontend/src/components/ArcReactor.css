@@ -1,0 +1,181 @@
+/* ═══════ Arc Reactor — 4s pulse loop ═══════ */
+
+.arc-reactor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.arc-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Ambient halo behind the emblem */
+.arc-halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 140, 58, 0.30) 0%, rgba(185, 140, 58, 0.10) 45%, transparent 70%);
+  animation: arc-halo-pulse 4s ease-in-out infinite;
+}
+
+@keyframes arc-halo-pulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+/* ── Sanskrit inscription ring ── */
+.arc-inscription {
+  transform-origin: 100px 100px;
+  animation: arc-spin 60s linear infinite; /* very slow, mystic drift */
+}
+
+.arc-mantra {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Devanagari Sangam MN', serif;
+  /* Sized so four repetitions sit comfortably inside the 597px circumference —
+     SVG clips any textPath overflow, so we err on the small side. */
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  fill: var(--gold-deep, #96702a);
+  opacity: 0.78;
+}
+
+.arc-ring-hair {
+  fill: none;
+  stroke: rgba(185, 140, 58, 0.4);
+  stroke-width: 0.8;
+}
+
+/* ── Lotus petals ── */
+.arc-lotus { transform-origin: 100px 100px; }
+.arc-petal {
+  fill: rgba(185, 140, 58, 0.07);
+  stroke: rgba(185, 140, 58, 0.45);
+  stroke-width: 0.9;
+}
+
+/* ── Yantra triangles ── */
+.arc-yantra {
+  transform-origin: 100px 100px;
+  animation: arc-yantra-breathe 4s ease-in-out infinite;
+}
+.arc-tri {
+  fill: none;
+  stroke: rgba(34, 52, 92, 0.42);
+  stroke-width: 1;
+}
+@keyframes arc-yantra-breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.02); }
+}
+
+/* ── Rings & ticks ── */
+.arc-ring-thin {
+  fill: none;
+  stroke: var(--gold-line, rgba(185, 140, 58, 0.35));
+  stroke-width: 1;
+}
+.arc-tick { stroke: rgba(185, 140, 58, 0.40); stroke-width: 1; }
+.arc-tick-major { stroke: rgba(185, 140, 58, 0.75); stroke-width: 1.6; }
+
+.arc-segment {
+  fill: none;
+  stroke: url(#arc-ring-grad);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.arc-ring-mid {
+  fill: none;
+  stroke: rgba(185, 140, 58, 0.55);
+  stroke-width: 1.4;
+}
+
+.arc-ring-inner {
+  fill: none;
+  stroke: rgba(34, 52, 92, 0.45);
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+  transform-origin: 100px 100px;
+}
+
+/* ── Coils ── */
+.arc-coils { transform-origin: 100px 100px; animation: arc-coil-breathe 4s ease-in-out infinite; }
+
+.arc-coil {
+  fill: rgba(185, 140, 58, 0.16);
+  stroke: rgba(185, 140, 58, 0.6);
+  stroke-width: 1;
+}
+.arc-coil-inner {
+  fill: rgba(212, 171, 90, 0.5);
+  animation: arc-coil-glow 4s ease-in-out infinite;
+}
+
+@keyframes arc-coil-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+@keyframes arc-coil-glow {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* ── Core ── */
+.arc-core-glow {
+  fill: rgba(212, 171, 90, 0.55);
+  animation: arc-core-pulse 4s ease-in-out infinite;
+  transform-origin: 100px 100px;
+}
+.arc-core {
+  animation: arc-core-pulse 4s ease-in-out infinite;
+  transform-origin: 100px 100px;
+}
+.arc-core-hot {
+  fill: #fffdf7;
+  animation: arc-hot-pulse 4s ease-in-out infinite;
+  transform-origin: 100px 100px;
+}
+
+@keyframes arc-core-pulse {
+  0%, 100% { transform: scale(0.88); opacity: 0.75; }
+  50%      { transform: scale(1.12); opacity: 1; }
+}
+@keyframes arc-hot-pulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.85; }
+  45%      { transform: scale(1.25); opacity: 1; }
+  50%      { transform: scale(1.18); opacity: 1; }
+}
+
+/* ── Orbiting pips & sweep ── */
+.arc-pip { fill: var(--gold-bright, #d4ab5a); }
+
+.arc-sweep { transform-origin: 100px 100px; animation: arc-spin 4s linear infinite; }
+.arc-sweep-path {
+  fill: none;
+  stroke: rgba(253, 251, 246, 0.9);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* ── Rotations ── */
+.arc-spin-slow { transform-origin: 100px 100px; animation: arc-spin 32s linear infinite; }
+.arc-spin-rev  { transform-origin: 100px 100px; animation: arc-spin-rev 16s linear infinite; }
+.arc-spin-fast { transform-origin: 100px 100px; animation: arc-spin 8s linear infinite; }
+
+@keyframes arc-spin { to { transform: rotate(360deg); } }
+@keyframes arc-spin-rev { to { transform: rotate(-360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-halo, .arc-coils, .arc-coil-inner, .arc-core, .arc-core-glow,
+  .arc-core-hot, .arc-sweep, .arc-spin-slow, .arc-spin-rev, .arc-spin-fast,
+  .arc-inscription, .arc-yantra {
+    animation: none;
+  }
+}

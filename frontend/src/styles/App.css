@@ -1,0 +1,85 @@
+/* ============ Shared page scaffolding ============ */
+
+.page-header {
+  padding: 120px 0 48px;
+  position: relative;
+}
+.page-header h1 { margin: 10px 0 14px; }
+
+/* ── Stacked page sections ──
+   Interior pages split into an intro panel and a body panel so they take part
+   in the site-wide stacked scroll. Both need an opaque background, otherwise
+   the pinned panel underneath shows through as they slide. */
+.page-intro,
+.page-body {
+  background: var(--bg-primary);
+}
+.page-body { padding-bottom: var(--space-section); }
+
+/* Login and 404 are single full-height panels — they pin and the footer
+   slides over them, so no extra bottom padding. */
+.login-page .page-body,
+.notfound-page .page-body {
+  padding-bottom: 0;
+  background: transparent;
+}
+
+/* Filter pills (Events, Knowledge Hub) */
+.filter-btn {
+  padding: 9px 22px;
+  border: 1.5px solid var(--border-default);
+  background: transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.filter-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
+.filter-btn.active {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: var(--text-inverse);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.empty-state-icon { font-size: 3.4rem; margin-bottom: 20px; display: block; }
+.empty-state-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.empty-state-message { color: var(--ink-muted); line-height: 1.6; margin-bottom: 26px; }
+
+.empty-state-dots { display: flex; gap: 6px; justify-content: center; }
+.empty-state-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse-gold 1.5s ease-in-out infinite;
+}
+.empty-state-dots span:nth-child(2) { animation-delay: 0.3s; }
+.empty-state-dots span:nth-child(3) { animation-delay: 0.6s; }
+
+/* Form utilities */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.form-actions { display: flex; gap: 12px; margin-top: 20px; }
+
+.login-prompt { text-align: center; padding: 26px; margin-top: 44px; }
+.login-prompt p { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+.gold-dot { color: var(--gold); }

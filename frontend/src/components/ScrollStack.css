@@ -1,0 +1,46 @@
+.scroll-stack {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4vh 28px 0;
+}
+
+/* Sticky shell — deliberately carries NO transform (see ScrollStack.jsx) */
+.scroll-stack-card {
+  position: sticky;
+  width: 100%;
+}
+
+/* Transformed / painted surface */
+.scroll-stack-card-inner {
+  transform-origin: top center;
+  will-change: transform;
+  backface-visibility: hidden;
+  width: 100%;
+  min-height: 300px;
+  padding: clamp(1.8rem, 4vw, 3.2rem);
+  border-radius: var(--radius-xl, 30px);
+  box-sizing: border-box;
+  box-shadow: 0 18px 48px rgba(27, 26, 23, 0.10);
+  overflow: hidden;
+}
+
+/* Room for the final card to sit and be read before the section releases. */
+.scroll-stack-spacer {
+  height: 75vh;
+}
+
+@media (max-width: 768px) {
+  .scroll-stack {
+    padding: 2vh 14px 0;
+  }
+  .scroll-stack-card-inner {
+    min-height: 260px;
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+  .scroll-stack-spacer {
+    height: 50vh;
+  }
+}

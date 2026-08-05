@@ -1,0 +1,31 @@
+Website design Home page:
+1.	Navbar : will have the logo club logo (GSAC) aur phir isme hoga Home, Events, Member, Projects, Discussion and Knowledge Hub then in right corner will be login.
+2.	Hero Section : Isme main main Club ka naam aayega full main background main effect hoga(react bit ka), club ke name main ek type writer effect hoga, iske neeche lines hogi jiska format hoga like:
+“a way to” then the next part will be changing like: development, project building, learning, teamwork and effect hoga react bit ka Rotating Text. Fir iske neech 2 button hoga jisme hoga explore projects aur ek hoga event ( iss div ke section main croshhair effect apply hoga sirf iss section main hi Crosshair)
+3.	Fir ekk section hoga jisme numbers part hoga jisme hoga:
+club members, projects, events, achievements isme counter effect daalna
+4.	Fir ek section hoga jisme what does the club do, in proper cards, yeh cars react bit ke stack scroll effect main honge, isme club ke goals iske andar ke text be pe react bits ka decrypted text ka text animation hoga
+5.	Iss section main hoga What Happens in the Club isme cursol effect hoga, inke cards main Border Glow effect hoga react bits ka
+6.	Abb ek section main sirf club ke members ki prfiles hongi effect hoga react bits ka Dome Gallery, fir iske neeche teen layer cursol main club members ke testonomials infinite loop main chalte rahengi
+7.	Fir iske neech events ki images and so on hogi jisme Circular Gallery effect hoga react bits ka
+8.	Firs club core team aayengi, isme 2 part honge club coordinator and student co Ordinator, inki profile main effect lagana react bit ka Pixel Transition
+  Event page:
+iss page main events show honge upcoming current and past ke filter ke saath aur isme react bits ka effect hoga Scroll Reveal
+Member Page:
+iss page main members ki profiles hongi, isme panels ka layout profile card format main hoga, by default basic image logo use honge, leking member apni images upload kar sakenge
+
+Project Page:
+Iss page main project show honge isme apply hoga react bits ka Falling Text , yeh ek div container main apply hoga, falling text project ke names honge aur yeh clickable honge, click karte hi project ka page khul jayega, isme uski detail and so on cheezen hongi, fir apply karne ka option hoga.
+
+Discussion Page:
+Isko style aur feel de discord ke server ke jaisa.
+
+Knowledge Hub Page:
+Resources, opportunities, GSoC guides, and learning materials curated by the team. Isme stackoverflow ka blog style yah related style copy kar le
+
+
+Login Page:
+isme normal college id and password hoga.
+
+Overall Theme:
+Website ka design google se inspired rakh, theme royal aur expensive aur creamy color and text font and style use kar, color ko css main varable main use kar taaki theme aasani se change ho sake.
