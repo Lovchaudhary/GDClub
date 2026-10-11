@@ -3,7 +3,10 @@
  * Base URL is configurable via frontend/.env → VITE_API_URL
  * (falls back to the local backend).
  */
-const API_BASE: string = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Use the same-origin path by default so Vite can proxy local requests and
+// deployed frontends can reach a same-origin API. Set VITE_API_URL only when
+// the backend is hosted on a different origin.
+const API_BASE: string = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 const REQUEST_TIMEOUT_MS = 15000;
 
